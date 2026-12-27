@@ -60,6 +60,8 @@ export default function D3GroupedBar({ data, light = false }) {
       .append('g')
       .attr('transform', (d) => `translate(${x0(d.language)},0)`);
 
+    const t = d3.transition().duration(700).ease(d3.easeCubicOut);
+
     group.selectAll('rect')
       .data((d) => SERIES.map((s) => ({ language: d.language, metric: s.label, key: s.key, color: s.color, value: d[s.key] })))
       .enter()
@@ -74,9 +76,7 @@ export default function D3GroupedBar({ data, light = false }) {
         setTip({ x: event.clientX + 12, y: event.clientY - 12, ...d });
       })
       .on('mouseleave', () => setTip(null))
-      .transition()
-      .duration(700)
-      .ease(d3.easeCubicOut)
+      .transition(t)
       .attr('y', (d) => y(d.value))
       .attr('height', (d) => innerH - y(d.value));
   }, [data, light]);

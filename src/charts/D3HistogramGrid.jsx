@@ -49,6 +49,8 @@ function MiniHist({ feature, data, onHover, onLeave }) {
       .attr('fill', '#d8c8f2')
       .attr('font-size', '8.5px');
 
+    const t = d3.transition().duration(650);
+
     g.selectAll('rect')
       .data(data.bins)
       .enter()
@@ -61,8 +63,7 @@ function MiniHist({ feature, data, onHover, onLeave }) {
       .attr('height', 0)
       .on('mousemove', (event, b) => onHover(event, feature, b))
       .on('mouseleave', onLeave)
-      .transition()
-      .duration(650)
+      .transition(t)
       .attr('y', (b) => y(b.count))
       .attr('height', (b) => innerH - y(b.count));
   }, [feature, data, onHover, onLeave]);

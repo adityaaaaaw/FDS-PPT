@@ -50,6 +50,8 @@ export default function D3BarChart({
         .attr('fill', axisColor)
         .attr('font-size', '11px');
 
+      const t = d3.transition().duration(750).ease(d3.easeCubicOut);
+
       g.selectAll('.bar')
         .data(data)
         .enter()
@@ -64,10 +66,10 @@ export default function D3BarChart({
           setTooltip({ x: event.clientX + 12, y: event.clientY - 12, ...d });
         })
         .on('mouseleave', () => setTooltip(null))
-        .transition()
-        .duration(750)
-        .ease(d3.easeCubicOut)
+        .transition(t)
         .attr('width', (d) => Math.max(4, x(d.value)));
+
+      const tLbl = d3.transition().delay(450).duration(350);
 
       g.selectAll('.val-lbl')
         .data(data)
@@ -80,9 +82,7 @@ export default function D3BarChart({
         .attr('font-weight', '700')
         .attr('opacity', 0)
         .text((d) => `${d.value.toLocaleString('en-IN')}${valueSuffix}`)
-        .transition()
-        .delay(450)
-        .duration(350)
+        .transition(tLbl)
         .attr('opacity', 1);
     } else {
       const x = d3.scaleBand().domain(data.map((d) => d.label)).range([0, innerW]).padding(0.24);
@@ -105,6 +105,8 @@ export default function D3BarChart({
         .attr('font-size', '11px')
         .attr('font-weight', '600');
 
+      const tV = d3.transition().duration(700).ease(d3.easeCubicOut);
+
       g.selectAll('.bar')
         .data(data)
         .enter()
@@ -119,9 +121,7 @@ export default function D3BarChart({
           setTooltip({ x: event.clientX + 12, y: event.clientY - 12, ...d });
         })
         .on('mouseleave', () => setTooltip(null))
-        .transition()
-        .duration(700)
-        .ease(d3.easeCubicOut)
+        .transition(tV)
         .attr('y', (d) => y(d.value))
         .attr('height', (d) => innerH - y(d.value));
     }
